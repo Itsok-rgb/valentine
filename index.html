@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valentine 💘</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <style>
+    canvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+    }
+    .float {
+      position: fixed;
+      font-size: 3rem;
+      animation: floatUp 3s linear forwards;
+    }
+    @keyframes floatUp {
+      0% {
+        transform: translateY(0) scale(1);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-300px) scale(1.8);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+
+<body class="min-h-screen flex items-center justify-center bg-pink-50 overflow-hidden">
+
+  <canvas id="fireworks"></canvas>
+  <div id="app" class="text-center relative z-10 px-4"></div>
+
+  <script>
+    let noCount = 0;
+    let celebrated = false;
+
+    const phrases = [
+      "No",
+      "Are you sure baby?",
+      "Really sure Jaan?",
+      "Think again Motubaby",
+      "Last chance.. Dekh lo",
+      "Plsss? I’ll be nice 🥺",
+      "Bold of you to click No 👀",
+      "This button has feelings, you know 😤",
+      "You’re dangerously close to Yes territory",
+      "One Yes could fix everything 👀",
+      "I respect your choice… but I don’t like it 😤",
+      "This No button is working overtime 💔",
+      "Plot twist: the Yes button is cooler 😎",
+      "Bohot maarunga 😈",
+      "Abhi hi bola na Bohot maarunga kuttriya",
+      "Final boss level unlocked 🎮",
+      "Breaking news: No clicked again 📰",
+      "Emotional damage 📉",
+      "My heart has entered airplane mode ✈️💔",
+      "Okay I’ll stop asking…Hehe 😜",
+      "This No button is working overtime",
+      "The Yes button is feeling ignored 🥲",
+      "Your Valentine arc is glitching 🐛",
+      "One Yes could fix everything 👀",
+      "Emotional damage 📉",
+      "Even Wi-Fi connects faster than this",
+      "You’re dangerously close to Yes territory",
+      "I respect your choice… but I don’t like it 😤",
+      "This is now a personality test",
+      "Final boss level unlocked 🎮",
+      "This is your villain origin story",
+      "Okay fine… I’m not crying, YOU are 😭",
+      "Plsss? I’ll be nice 🥺",
+      "You’re breaking my heart Jaan 💔"
+    ];
+
+    const app = document.getElementById("app");
+    const canvas = document.getElementById("fireworks");
+    const ctx = canvas.getContext("2d");
+
+    canvas.width = innerWidth;
+    canvas.height = innerHeight;
+
+    window.addEventListener("resize", () => {
+      canvas.width = innerWidth;
+      canvas.height = innerHeight;
+    });
+
+    function render() {
+      app.innerHTML = `
+        <img
+          class="h-56 mx-auto rounded-xl shadow-lg"
+          src="https://giphy.com/gifs/patrick-sha-zSJxz4JblkUU0"
+        />
+
+        <h1 class="text-4xl my-6 font-bold">
+          Will you be my Valentine Jaan? 💘
+        </h1>
+
+        <div class="flex justify-center gap-4 flex-wrap">
+          <button
+            onclick="yesClick()"
+            style="font-size:${16 + noCount * 6}px"
+            class="bg-green-500 hover:bg-green-600 transition text-white px-6 py-2 rounded-xl font-bold">
+            Yes
+          </button>
+
+          <button
+            onclick="noClick()"
+            class="bg-rose-500 hover:bg-rose-600 transition text-white px-6 py-2 rounded-xl font-bold">
+            ${phrases[Math.min(noCount, phrases.length - 1)]}
+          </button>
+        </div>
+      `;
+    }
+
+    function noClick() {
+      noCount++;
+      render();
+    }
+
+    function yesClick() {
+      if (celebrated) return;
+      celebrated = true;
+
+      app.innerHTML = `
+        <h1 class="text-5xl font-extrabold mb-6">
+          Huehue but Be careful… that YES comes with unlimited Kisses 😉💖💖
+        </h1>
+        <img
+          class="mx-auto"
+          src="https://giphy.com/gifs/love-movie-e6kbBVqjfJtL2"
+        />
+      `;
+
+      startFireworks();
+      explodeLove();
+    }
+
+    // 🎆 Fireworks effect
+    function startFireworks() {
+      setInterval(() => {
+        const x = Math.random() * canvas.width;
+        const y = Math.random() * canvas.height / 2;
+
+        for (let i = 0; i < 40; i++) {
+          ctx.fillStyle = `hsl(${Math.random() * 360}, 100%, 60%)`;
+          ctx.beginPath();
+          ctx.arc(
+            x + Math.random() * 120 - 60,
+            y + Math.random() * 120 - 60,
+            3,
+            0,
+            Math.PI * 2
+          );
+          ctx.fill();
+        }
+      }, 400);
+    }
+
+    // 💖 Hearts & 😘 kisses explosion
+    function explodeLove() {
+      setInterval(() => {
+        const el = document.createElement("div");
+        el.className = "float";
+        el.innerText = Math.random() > 0.5 ? "💖" : "😘";
+        el.style.left = Math.random() * 100 + "vw";
+        el.style.bottom = "0px";
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 3000);
+      }, 150);
+    }
+
+    render();
+  </script>
+</body>
+</html>
